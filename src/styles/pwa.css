@@ -1,0 +1,56 @@
+/* ============================================================================
+   PWA / native-app feel
+   Loaded after tailwind/theme so these win. Goal: installed app feels native —
+   no tap flashes, no rubber-band chaining, momentum scrolling, safe-area aware.
+   ============================================================================ */
+
+html {
+  -webkit-text-size-adjust: 100%; /* don't rescale text on rotate */
+  text-size-adjust: 100%;
+}
+
+body {
+  -webkit-tap-highlight-color: transparent; /* no grey flash on tap */
+  -webkit-touch-callout: none;              /* no long-press callout menu */
+}
+
+/* Stop the whole page rubber-banding / pull-to-refresh. Body still scrolls
+   (main pages use min-h-screen), we only kill the elastic chaining. */
+html,
+body {
+  overscroll-behavior: none;
+}
+
+/* Every internal scroll area: momentum + contained overscroll so a fast flick
+   doesn't chain to the page or leave a component mid-scroll. */
+.overflow-y-auto,
+.overflow-auto,
+.overflow-y-scroll,
+.overflow-scroll {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+}
+
+/* When launched as an installed app (standalone), suppress text selection on the
+   chrome for a native feel — but keep inputs and editable fields selectable. */
+@media (display-mode: standalone) {
+  body {
+    -webkit-user-select: none;
+    user-select: none;
+  }
+  input,
+  textarea,
+  select,
+  [contenteditable="true"] {
+    -webkit-user-select: text;
+    user-select: text;
+  }
+}
+
+/* Safe-area utility classes for anything that needs to dodge the notch / indicator. */
+.safe-top {
+  padding-top: env(safe-area-inset-top);
+}
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
+}
